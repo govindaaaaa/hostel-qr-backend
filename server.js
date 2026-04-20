@@ -124,6 +124,10 @@ app.use((err, req, res, next) => {
   });
 });
 
+// Keep Render from sleeping (production only)
+const keepAlive = require('./utils/keepAlive');
+keepAlive(process.env.RENDER_EXTERNAL_URL || `http://localhost:${PORT}`);
+
 // ── Start Server ──────────────────────────────────────────────
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
